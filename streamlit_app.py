@@ -25,6 +25,14 @@ if ingredients_List:
 
     for fruit_chosen in ingredients_List:
         ingredients_string += fruit_chosen + ' '
+        smoothiefroot_response = requests.get(
+             "https://my.smoothiefroot.com/api/fruit/watermelon")
+
+        if smoothiefroot_response.status_code == 200:
+            smoothiefroot_data = smoothiefroot_response.json()
+        else:
+            st.error(f"API Error: {smoothiefroot_response.status_code}")
+        sf_df = st.dataframe(data=smoothiefroot_response.json(),use_container_width=True)
     #st.write(ingredients_string)
 
     
@@ -43,13 +51,4 @@ if ingredients_List:
 
 import requests
 
-smoothiefroot_response = requests.get(
-    "https://my.smoothiefroot.com/api/fruit/watermelon"
-)
 
-if smoothiefroot_response.status_code == 200:
-    smoothiefroot_data = smoothiefroot_response.json()
-    st.write(smoothiefroot_data)
-else:
-    st.error(f"API Error: {smoothiefroot_response.status_code}")
-sf_df = st.dataframe(data=smoothiefroot_response.json(),use_container_width=True)
