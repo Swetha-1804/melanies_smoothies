@@ -1,5 +1,6 @@
 # Import python packages
 import streamlit as st
+import requests
 import os
 from snowflake.snowpark.functions import col
 # Write directly to the app
@@ -49,6 +50,6 @@ if ingredients_List:
         st.success('Your Smoothie is ordered,' + name_on_order, icon="✅")
 
 
-import requests
+
 
 
