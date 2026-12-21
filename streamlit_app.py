@@ -40,6 +40,15 @@ if ingredients_List:
         session.sql(my_insert_stmt).collect()
         st.success('Your Smoothie is ordered,' + name_on_order, icon="✅")
 
-import requests  
-smoothiefroot_response = requests.get("[https://my.smoothiefroot.com/api/fruit/watermelon](https://my.smoothiefroot.com/api/fruit/watermelon)")  
-st.text(smoothiefroot_response.json())
+
+import requests
+
+smoothiefroot_response = requests.get(
+    "https://my.smoothiefroot.com/api/fruit/watermelon"
+)
+
+if smoothiefroot_response.status_code == 200:
+    smoothiefroot_data = smoothiefroot_response.json()
+    st.write(smoothiefroot_data)
+else:
+    st.error(f"API Error: {smoothiefroot_response.status_code}")
