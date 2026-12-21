@@ -52,3 +52,4 @@ if smoothiefroot_response.status_code == 200:
     st.write(smoothiefroot_data)
 else:
     st.error(f"API Error: {smoothiefroot_response.status_code}")
+sf_df = st.dataframe(data=smoothiefroot_response.json(),use_container_width=True)
