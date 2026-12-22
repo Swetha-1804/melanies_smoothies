@@ -37,7 +37,7 @@ if ingredients_List:
       
         st.subheader(fruit_chosen + ' Nutrition Information')
         smoothiefroot_response = requests.get(
-             "https://my.smoothiefroot.com/api/fruit/"+ fruit_chosen)
+             "https://my.smoothiefroot.com/api/fruit/ {SEARCH_ON}")
 
         if smoothiefroot_response.status_code == 200:
             smoothiefroot_data = smoothiefroot_response.json()
